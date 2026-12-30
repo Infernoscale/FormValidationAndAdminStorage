@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+    <h1>Featured Products</h1>
+
+    <div class="product-grid">
+        <% products.forEach(function(product) { %>
+            <div class="card">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+                <div class="card-content">
+                    <h3>
+                        <%= product.name %>
+                    </h3>
+                    <p>
+                        <%= product.description %>
+                    </p>
+                    <span class="price">$<%= product.price.toFixed(2) %></span>
+                    <a href="/order?product=<%= product.id %>" class="btn">Buy Now</a>
+                </div>
+            </div>
+            <% }); %>
+    </div>
+
+    <%- include('partials/footer') %>

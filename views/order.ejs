@@ -1,0 +1,216 @@
+<%- include('partials/header') %>
+
+    <h1 style="color: #03dac6; text-align: center; margin-bottom: 2rem; font-family: 'Orbitron', sans-serif;">Place Your
+        Order</h1>
+
+    <% if (locals.message) { %>
+        <div
+            style="padding: 1rem; margin-bottom: 2rem; border-radius: 6px; text-align: center; background-color: rgba(3, 218, 198, 0.2); color: #03dac6; border: 1px solid #03dac6;">
+            <%= message %>
+        </div>
+        <div style="text-align: center;">
+            <a href="/"
+                style="display: inline-block; background-color: #bb86fc; color: #000; padding: 0.8rem 2rem; text-decoration: none; border-radius: 4px; font-weight: bold; text-transform: uppercase;">Continue
+                Shopping</a>
+        </div>
+        <% } else { %>
+            <% if (locals.errors) { %>
+                <div
+                    style="padding: 1rem; margin-bottom: 2rem; border-radius: 6px; background-color: rgba(207, 102, 121, 0.2); color: #cf6679; border: 1px solid #cf6679;">
+                    <ul style="list-style-type: none; padding: 0;">
+                        <% errors.forEach(function(error) { %>
+                            <li>• <%= error.msg %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <div
+                        style="max-width: 600px; margin: 0 auto; background-color: #1e1e1e; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                        <form action="/order" method="POST" id="orderForm" novalidate>
+                            <!-- Name -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="name" style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Full
+                                    Name</label>
+                                <input type="text" id="name" name="name" value="<%= locals.data ? data.name : '' %>"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem;">
+                                <span id="nameError" style="color: #cf6679; font-size: 0.8rem; display: none;">Name is
+                                    required (min 2 chars).</span>
+                            </div>
+
+                            <!-- Email -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="email" style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Email
+                                    Address</label>
+                                <input type="email" id="email" name="email" value="<%= locals.data ? data.email : '' %>"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem;">
+                                <span id="emailError" style="color: #cf6679; font-size: 0.8rem; display: none;">Valid
+                                    email is required.</span>
+                            </div>
+
+                            <!-- Phone (New) -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="phone" style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Phone
+                                    Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="123-456-7890"
+                                    value="<%= locals.data ? data.phone : '' %>"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem;">
+                                <span id="phoneError" style="color: #cf6679; font-size: 0.8rem; display: none;">Phone
+                                    number must be at least 10 digits.</span>
+                            </div>
+
+                            <!-- Product Selection -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="product"
+                                    style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Select
+                                    Product</label>
+                                <select id="product" name="product"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem;">
+                                    <option value="">-- Choose Product --</option>
+                                    <option value="Neon Cyber Headset" <%=(locals.selectedProduct &&
+                                        selectedProduct.id===1) || (locals.data && data.product==='Neon Cyber Headset' )
+                                        ? 'selected' : '' %>>Neon Cyber Headset</option>
+                                    <option value="Holographic Keyboard" <%=(locals.selectedProduct &&
+                                        selectedProduct.id===2) || (locals.data && data.product==='Holographic Keyboard'
+                                        ) ? 'selected' : '' %>>Holographic Keyboard</option>
+                                    <option value="Quantum Mouse" <%=(locals.selectedProduct && selectedProduct.id===3)
+                                        || (locals.data && data.product==='Quantum Mouse' ) ? 'selected' : '' %>>Quantum
+                                        Mouse</option>
+                                    <option value="Data Stream Monitor" <%=(locals.selectedProduct &&
+                                        selectedProduct.id===4) || (locals.data && data.product==='Data Stream Monitor'
+                                        ) ? 'selected' : '' %>>Data Stream Monitor</option>
+                                </select>
+                                <span id="productError" style="color: #cf6679; font-size: 0.8rem; display: none;">Please
+                                    select a product.</span>
+                            </div>
+
+                            <!-- Quantity (New) -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="quantity"
+                                    style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" min="1" max="10"
+                                    value="<%= locals.data ? data.quantity : '1' %>"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem;">
+                                <span id="quantityError"
+                                    style="color: #cf6679; font-size: 0.8rem; display: none;">Quantity must be between 1
+                                    and 10.</span>
+                            </div>
+
+                            <!-- Delivery Date (New) -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="delivery_date"
+                                    style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Preferred Delivery
+                                    Date</label>
+                                <input type="date" id="delivery_date" name="delivery_date"
+                                    value="<%= locals.data ? data.delivery_date : '' %>"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem; color-scheme: dark;">
+                                <span id="dateError" style="color: #cf6679; font-size: 0.8rem; display: none;">Delivery
+                                    date must be in the future.</span>
+                            </div>
+
+                            <!-- Address -->
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="address"
+                                    style="display: block; margin-bottom: 0.5rem; color: #b0b0b0;">Shipping
+                                    Address</label>
+                                <textarea id="address" name="address" rows="4"
+                                    style="width: 100%; padding: 12px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 6px; color: #ffffff; font-size: 1rem; font-family: 'Roboto', sans-serif;"><%= locals.data ? data.address : '' %></textarea>
+                                <span id="addressError"
+                                    style="color: #cf6679; font-size: 0.8rem; display: none;">Address is required (min
+                                    10 chars).</span>
+                            </div>
+
+                            <button type="submit"
+                                style="display: inline-block; background-color: #bb86fc; color: #000; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 4px; font-weight: bold; text-transform: uppercase; border: none; cursor: pointer; width: 100%; transition: background-color 0.3s ease;">
+                                Submit Order
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Inline JavaScript -->
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const form = document.getElementById('orderForm');
+
+                            form.addEventListener('submit', function (e) {
+                                let isValid = true;
+
+                                // Clear all previous errors visually
+                                document.querySelectorAll('span[id$="Error"]').forEach(el => el.style.display = 'none');
+                                document.querySelectorAll('input, select, textarea').forEach(el => el.style.borderColor = '#444');
+
+                                // 1. Name Validation
+                                const name = document.getElementById('name');
+                                if (name.value.trim().length < 2) {
+                                    showError(name, 'nameError');
+                                    isValid = false;
+                                }
+
+                                // 2. Email Validation
+                                const email = document.getElementById('email');
+                                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                                if (!emailRegex.test(email.value)) {
+                                    showError(email, 'emailError');
+                                    isValid = false;
+                                }
+
+                                // 3. Phone Validation
+                                const phone = document.getElementById('phone');
+                                // Allow digits, dashes, spaces, parens, plus
+                                const phoneRegex = /^[\d\+\-\(\)\s]{10,}$/;
+                                if (!phoneRegex.test(phone.value)) {
+                                    showError(phone, 'phoneError');
+                                    isValid = false;
+                                }
+
+                                // 4. Product Validation
+                                const product = document.getElementById('product');
+                                if (product.value === '') {
+                                    showError(product, 'productError');
+                                    isValid = false;
+                                }
+
+                                // 5. Quantity Validation
+                                const quantity = document.getElementById('quantity');
+                                if (quantity.value < 1 || quantity.value > 10) {
+                                    showError(quantity, 'quantityError');
+                                    isValid = false;
+                                }
+
+                                // 6. Date Validation
+                                const dateInput = document.getElementById('delivery_date');
+                                if (!dateInput.value) {
+                                    showError(dateInput, 'dateError');
+                                    isValid = false;
+                                } else {
+                                    const selectedDate = new Date(dateInput.value);
+                                    const today = new Date();
+                                    today.setHours(0, 0, 0, 0);
+                                    if (selectedDate <= today) {
+                                        showError(dateInput, 'dateError');
+                                        isValid = false;
+                                    }
+                                }
+
+                                // 7. Address Validation
+                                const address = document.getElementById('address');
+                                if (address.value.trim().length < 10) {
+                                    showError(address, 'addressError');
+                                    isValid = false;
+                                }
+
+                                if (!isValid) {
+                                    e.preventDefault(); // Stop submission
+                                }
+                            });
+
+                            function showError(inputElement, errorId) {
+                                inputElement.style.borderColor = '#cf6679';
+                                document.getElementById(errorId).style.display = 'block';
+                            }
+                        });
+                    </script>
+                    <% } %>
+
+                        <%- include('partials/footer') %>

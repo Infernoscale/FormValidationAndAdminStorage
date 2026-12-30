@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+    <h1 style="color: #03dac6; text-align: center; margin-bottom: 2rem; font-family: 'Orbitron', sans-serif;">Admin
+        Dashboard</h1>
+
+    <div style="background-color: #1e1e1e; padding: 2rem; border-radius: 12px; overflow-x: auto;">
+        <h2 style="color: #bb86fc; margin-bottom: 1.5rem;">Recent Orders</h2>
+
+        <% if (orders.length===0) { %>
+            <p style="color: #b0b0b0;">No orders received yet.</p>
+            <% } else { %>
+                <table style="width: 100%; border-collapse: collapse; color: #ffffff;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #333; text-align: left;">
+                            <th style="padding: 1rem;">ID</th>
+                            <th style="padding: 1rem;">Name</th>
+                            <th style="padding: 1rem;">Product</th>
+                            <th style="padding: 1rem;">Qty</th>
+                            <th style="padding: 1rem;">Delivery</th>
+                            <th style="padding: 1rem;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% orders.forEach(function(order) { %>
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td style="padding: 1rem; color: #b0b0b0;">#<%= order.id %>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <%= order.name %>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <%= order.product %>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <%= order.quantity %>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <%= order.delivery_date %>
+                                </td>
+                                <td style="padding: 1rem; color: #03dac6;">$<%= order.totalPrice.toFixed(2) %>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+                <% } %>
+    </div>
+
+    <%- include('partials/footer') %>
